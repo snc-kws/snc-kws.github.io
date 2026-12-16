@@ -78,8 +78,8 @@
       <div class="wk-p-text">
         <span class="tag">★ हर सप्ताह नया टेस्ट</span>
         <h2>साप्ताहिक टेस्ट / Weekly Test</h2>
-        <p>अपने कोर्स का इस सप्ताह का टेस्ट दें और अपनी तैयारी जाँचें। नवोदय, अटल आवासीय, केन्द्रीय विद्यालय, आर्मी पब्लिक स्कूल और DBL।</p>
-        <p class="wk-p-status" id="wk-p-status">इस सप्ताह का टेस्ट जल्द आ रहा है</p>
+        <p>अपने कोर्स का इस सप्ताह का टेस्ट दें और अपनी तैयारी जाँचें। नवोदय, अटल आवासीय, केन्द्रीय विद्यालय और आर्मी पब्लिक स्कूल।</p>
+        <p class="wk-p-status" id="wk-p-status">टेस्ट कैलेंडर जल्द आ रहा है</p>
         <div class="wk-p-chips" id="wk-p-chips"></div>
       </div>
       <div class="wk-p-actions">
@@ -92,12 +92,17 @@
 <script src="weekly-test.js"></script>
 <script>
 (function(){
-  var W=window.WEEKLY_TEST||{tests:[]},live=(W.tests||[]).filter(function(t){return /^https:\/\//.test((t.link||'').trim());});
-  if(!live.length)return;
-  document.getElementById('wk-p-status').textContent=(W.week?W.week+' · ':'')+'टेस्ट उपलब्ध';
-  document.getElementById('wk-p-status').classList.add('on');
-  var c=document.getElementById('wk-p-chips');
-  live.forEach(function(t){var a=document.createElement('a');a.href='weekly-test.html';a.textContent=t.course;c.appendChild(a);});
+  var W=window.WEEKLY_TEST||{},T=W.tests||{},S=(W.schedule||[]).slice().sort(function(a,b){return a.date<b.date?-1:1;});
+  Object.keys(T).forEach(function(k){T[k].id=k;});
+  var M=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+  function pd(s){var p=(s||'').split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  var _i=new Date(Date.now()+19800000),today=new Date(_i.getUTCFullYear(),_i.getUTCMonth(),_i.getUTCDate()),cur=-1;S.forEach(function(e,i){if(pd(e.date)<=today)cur=i;});
+  var e=S[cur>=0?cur:0];if(!e||!T[e.test])return;var d=pd(e.date);
+  var st=document.getElementById('wk-p-status');
+  st.textContent=(cur>=0?'इस सप्ताह: ':'पहला टेस्ट: ')+d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();
+  var c=document.getElementById('wk-p-chips'),on=false;
+  S.forEach(function(x){if(x.date!==e.date||!T[x.test])return;var t=T[x.test];if(/^https:\/\//.test((t.link||'').trim()))on=true;var a=document.createElement('a');a.href='weekly-test.html';a.textContent=t.course+' · '+t.subject;c.appendChild(a);});
+  if(cur>=0&&on)st.classList.add('on');
 })();
 </script>
 

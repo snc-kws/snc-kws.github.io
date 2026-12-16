@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weekly Test | Star Navodaya Coaching</title>
 <meta name="claude:search" content="Website preview for a coaching institute: home, about, results, videos and contact pages with a dark blue header, gold buttons and photo gallery.">
-<meta name="description" content="Weekly practice tests from Star Navodaya Coaching for Navodaya, Atal Awasiya, Kendriya Vidyalaya, Army Public School and DBL entrance preparation.">
+<meta name="description" content="Weekly practice tests from Star Navodaya Coaching for Navodaya, Atal Awasiya, Kendriya Vidyalaya and Army Public School entrance preparation.">
 <meta property="og:title" content="Weekly Test | Star Navodaya Coaching">
-<meta property="og:description" content="Weekly practice tests from Star Navodaya Coaching for Navodaya, Atal Awasiya, Kendriya Vidyalaya, Army Public School and DBL entrance preparation.">
+<meta property="og:description" content="Weekly practice tests from Star Navodaya Coaching for Navodaya, Atal Awasiya, Kendriya Vidyalaya and Army Public School entrance preparation.">
 <meta property="og:image" content="images/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Star Navodaya Coaching, Ghatampur">
@@ -53,7 +53,7 @@
       <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>›</span> Weekly Test</nav>
       <span class="tag">★ Weekly Test</span>
       <h1>साप्ताहिक टेस्ट / Weekly Test</h1>
-      <p>हर सप्ताह हर कोर्स के लिए नया टेस्ट। अपना कोर्स चुनें, फॉर्म भरें और अपनी तैयारी जाँचें।</p>
+      <p>हर रविवार हर कोर्स के लिए नया टेस्ट। अपना कोर्स चुनें, फॉर्म भरें और अपनी तैयारी जाँचें।</p>
       
     </div>
     <div class="ph-art" aria-hidden="true"><div class="art-quiz"><div class="sheet"><b>Q.1</b><i></i><div class="opts"><span>A</span><span class="ok">B ✓</span><span>C</span><span>D</span></div></div><div class="clock">⏱<b>30:00</b></div><div class="score">24/25</div></div></div>
@@ -63,30 +63,92 @@
 
 <section class="section">
   <div class="container">
-    <div class="wk-head reveal"><span class="q-sec" id="wk-week">इस सप्ताह का टेस्ट</span></div>
-    <div class="wk-soon card reveal" id="wk-soon" hidden><div class="card-body"><h3>इस सप्ताह का टेस्ट जल्द आ रहा है</h3><p>नया टेस्ट जुड़ते ही यहाँ दिखाई देगा। जानकारी के लिए WhatsApp करें।</p><a class="btn btn-wa" href="https://wa.me/918299762489" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.8 9.9 5.1 16 5.1s11 4.7 11 10.7-4.9 10.6-11 10.6zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg> WhatsApp</a></div></div>
-    <div class="wk-grid" id="wk-grid"></div>
+    <div class="wk-now reveal" id="wk-now">
+      <span class="tag">★ इस सप्ताह के टेस्ट</span>
+      <h2 id="wk-now-title">टेस्ट कैलेंडर जल्द आ रहा है</h2>
+      <p id="wk-now-sub"></p>
+      <ul class="wk-now-list" id="wk-now-list"></ul>
+      <p class="wk-time" id="wk-time"></p>
+      <p class="wk-next" id="wk-next"></p>
+    </div>
+
+    <h2 class="section-title reveal">कोर्स के अनुसार टेस्ट</h2>
+    <p class="section-sub reveal">हर रविवार हर कोर्स का एक टेस्ट। विषय हर सप्ताह बदलता है।</p>
+    <div class="wk-courses" id="wk-courses"></div>
+
+    <h2 class="section-title reveal" style="margin-top:56px">टेस्ट कैलेंडर / Test Calendar</h2>
+    <p class="section-sub reveal">हर रविवार हर कोर्स का एक टेस्ट, दोपहर 1:00 से शाम 5:30 बजे तक।</p>
+    <div class="wk-cal-wrap"><table class="wk-cal" id="wk-cal"><thead><tr><th>दिनांक</th><th>कोर्स</th><th>विषय</th><th>स्थिति</th></tr></thead><tbody></tbody></table></div>
+    <p style="text-align:center;margin-top:14px"><button class="btn btn-ghost" type="button" onclick="document.getElementById('wk-cal').classList.toggle('all');this.hidden=true">पूरा कैलेंडर देखें ↓</button></p>
+
+    <h2 class="section-title reveal" style="margin-top:56px">टॉप 5 परिणाम / Top 5 Results</h2>
+    <p class="section-sub reveal">हर टेस्ट के 3 दिन बाद हर कोर्स के टॉप 5 विद्यार्थियों का परिणाम यहाँ प्रकाशित होता है।</p>
+    <div id="wk-results"><p class="wk-empty" id="wk-res-empty">अभी कोई परिणाम प्रकाशित नहीं हुआ है।</p></div>
+
     <div class="wk-steps reveal">
       <h3>टेस्ट कैसे दें</h3>
-      <ol><li>अपने कोर्स के सामने "टेस्ट दें" बटन दबाएँ।</li><li>Google Form में विद्यार्थी का नाम और मोबाइल नंबर सही भरें।</li><li>सभी प्रश्न हल करके फॉर्म जमा करें।</li><li>परिणाम और सही उत्तर कक्षा में बताए जाएँगे।</li></ol>
+      <ol><li>टेस्ट के दिन दोपहर 1:00 से शाम 5:30 बजे के बीच अपने कोर्स का "टेस्ट दें" बटन दबाएँ। इससे पहले या बाद में फॉर्म बंद रहेगा।</li><li>Google Form में विद्यार्थी का नाम और मोबाइल नंबर सही भरें।</li><li>सभी प्रश्न हल करके फॉर्म जमा करें।</li><li>टेस्ट के 3 दिन बाद हर कोर्स के टॉप 5 विद्यार्थियों का परिणाम इसी पेज पर देखें।</li></ol>
     </div>
   </div>
 </section>
 <script src="weekly-test.js"></script>
 <script>
 (function(){
-  var W=window.WEEKLY_TEST||{tests:[]},g=document.getElementById('wk-grid'),live=0;
-  if(W.week)document.getElementById('wk-week').textContent=W.week;
-  (W.tests||[]).forEach(function(t){
-    var ok=/^https:\/\//.test((t.link||'').trim());if(ok)live++;
-    var c=document.createElement('div');c.className='wk-card'+(ok?' live':'');
-    var h=document.createElement('h3');h.textContent=t.course||'';c.appendChild(h);
-    var st=document.createElement('span');st.className='wk-badge';st.textContent=ok?'● टेस्ट उपलब्ध':'जल्द आ रहा है';c.appendChild(st);
-    if(ok&&t.date){var d=document.createElement('p');d.className='muted';d.textContent='अंतिम तिथि: '+t.date;c.appendChild(d);}
-    if(ok){var a=document.createElement('a');a.className='btn btn-gold';a.href=t.link.trim();a.target='_blank';a.rel='noopener';a.textContent='टेस्ट दें →';c.appendChild(a);}
-    g.appendChild(c);
-  });
-  if(!live)document.getElementById('wk-soon').hidden=false;
+  var W=window.WEEKLY_TEST||{},T=W.tests||{},S=(W.schedule||[]).filter(function(e){return e&&T[e.test];}).sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});
+  var M=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+  function pd(s){var p=(s||'').split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  function fd(s){var d=pd(s);return d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();}
+  function ok(l){return /^https:\/\//.test((l||'').trim());}
+  function sub(t){return t.subject+(t.paper?' · टेस्ट '+t.paper:'');}
+  Object.keys(T).forEach(function(k){T[k].id=k;});
+  // test window in India time (IST): opens/closes on the scheduled date
+  var OT=(W.openTime||'13:00').split(':'),CT=(W.closeTime||'17:30').split(':');
+  function h12(t){var p=t.split(':'),h=+p[0];return ((h%12)||12)+':'+p[1]+(h<12?' AM':' PM');}
+  function ist(ds,hm){var p=ds.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2],+hm[0],+hm[1])-19800000;}
+  var NOW=Date.now(),WIN={};S.forEach(function(e){WIN[e.test]={o:ist(e.date,OT),c:ist(e.date,CT),d:e.date};});
+  function btn(t,big){var w=WIN[t.id],a;
+    if(ok(t.link)&&w&&NOW>=w.o&&NOW<=w.c){a=document.createElement('a');a.href=t.link.trim();a.target='_blank';a.rel='noopener';a.className='btn btn-gold'+(big?' big':'');a.textContent='टेस्ट दें →';return a;}
+    a=document.createElement('span');a.className='wk-badge';
+    if(w&&NOW<w.o){a.textContent='खुलेगा: '+fd(w.d);a.className+=' soon';}
+    else if(w&&NOW>w.c){a.textContent='टेस्ट बंद हो चुका';a.className+=' closed';}
+    else a.textContent='लिंक जल्द आ रहा है';
+    return a;}
+  // group schedule by date
+  var D=[],G={};S.forEach(function(e){if(!G[e.date]){G[e.date]=[];D.push(e.date);}G[e.date].push(T[e.test]);});
+  var _i=new Date(Date.now()+19800000),today=new Date(_i.getUTCFullYear(),_i.getUTCMonth(),_i.getUTCDate());
+  var cur=-1;D.forEach(function(d,i){if(pd(d)<=today)cur=i;});
+  if(cur>-1&&cur===D.length-1&&(today-pd(D[cur]))/864e5>=7)cur=-2;
+  var nowT=document.getElementById('wk-now-title'),nowS=document.getElementById('wk-now-sub'),nl=document.getElementById('wk-now-list'),nx=document.getElementById('wk-next');
+  var show=cur>=0?cur:(cur===-1&&D.length?0:-1);
+  if(show>=0){
+    nowT.textContent=(cur>=0?'':'पहला टेस्ट: ')+fd(D[show]);
+    nowS.textContent='हर कोर्स का एक टेस्ट';
+    G[D[show]].forEach(function(t){var li=document.createElement('li');var b=document.createElement('b');b.textContent=t.course;li.appendChild(b);var sp=document.createElement('span');sp.textContent=sub(t);li.appendChild(sp);li.appendChild(btn(t));nl.appendChild(li);});
+    document.getElementById('wk-time').textContent='समय: '+h12(W.openTime||'13:00')+' से '+h12(W.closeTime||'17:30')+' तक (IST)';
+  }
+  var ni=show+1;if(show>=0&&D[ni])nx.textContent='अगले टेस्ट: '+fd(D[ni]);
+  // courses
+  var C={},order=[];S.forEach(function(e){var t=T[e.test];if(!C[t.course]){C[t.course]=[];order.push(t.course);}C[t.course].push([e.date,t]);});
+  var wrap=document.getElementById('wk-courses');
+  order.forEach(function(c){var d=document.createElement('div');d.className='wk-course';var h=document.createElement('h3');h.textContent=c;d.appendChild(h);
+    var ul=document.createElement('ul');C[c].forEach(function(x){var t=x[1],li=document.createElement('li');var sp=document.createElement('span');sp.textContent=fd(x[0])+' · '+t.subject;li.appendChild(sp);li.appendChild(btn(t));ul.appendChild(li);});d.appendChild(ul);wrap.appendChild(d);});
+  // results: newest week first, top 5 per course
+  var R=(W.results||[]).filter(function(r){return r&&r.top&&r.top.length;}).sort(function(a,b){return a.date<b.date?1:(a.date>b.date?-1:0);});
+  var rw=document.getElementById('wk-results');
+  if(R.length)document.getElementById('wk-res-empty').remove();
+  else if(show>=0){var d3=pd(D[show]);d3.setDate(d3.getDate()+3);document.getElementById('wk-res-empty').textContent='अगला परिणाम: '+d3.getDate()+' '+M[d3.getMonth()]+' '+d3.getFullYear();}
+  R.forEach(function(r,ri){var t=T[r.test]||{course:'',subject:''};
+    var box=document.createElement('details');box.className='wk-res';if(ri<1||(R[0]&&r.date===R[0].date))box.open=true;
+    var sm=document.createElement('summary');var b=document.createElement('b');b.textContent=t.course;sm.appendChild(b);
+    var sp=document.createElement('span');sp.textContent=t.subject+(r.date?' · '+fd(r.date):'');sm.appendChild(sp);box.appendChild(sm);
+    var tbl=document.createElement('table');tbl.className='wk-rank';var th=document.createElement('tr');['रैंक','नाम','अंक'].forEach(function(x){var c=document.createElement('th');c.textContent=x;th.appendChild(c);});tbl.appendChild(th);
+    r.top.slice(0,5).forEach(function(s,i){var tr=document.createElement('tr');if(i<3)tr.className='r'+(i+1);[(i<3?['🥇','🥈','🥉'][i]+' ':'')+(i+1),s.name||'',s.marks||''].forEach(function(x,j){var c=document.createElement('td');c.textContent=x;if(j===1)c.className='notr';tr.appendChild(c);});tbl.appendChild(tr);});
+    box.appendChild(tbl);rw.appendChild(box);});
+  // calendar (one row per course per date)
+  var tb=document.querySelector('#wk-cal tbody');
+  D.forEach(function(d,i){var st=i<cur?'done':(i===cur?'now':'later');
+    G[d].forEach(function(t,j){var tr=document.createElement('tr');tr.className=st+(j===0?' first':'')+((i<cur-1||i>Math.max(cur,0)+1)?' far':'');
+      [j===0?fd(d):'',t.course,t.subject,st==='done'?'✓ हो चुका':(st==='now'?'● इस सप्ताह':'आगामी')].forEach(function(x){var td=document.createElement('td');td.textContent=x;tr.appendChild(td);});tb.appendChild(tr);});});
 })();
 </script>
 <section class="adm-band">

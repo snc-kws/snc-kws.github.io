@@ -75,7 +75,7 @@
         </div>
       </div>
     </article>
-    <h3 class="player-title reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg> Latest from Knowledge With Shiva</h3><div class="video-frame reveal"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUGTU2JWWXteVA_c9dVsUUrQ" title="Knowledge With Shiva latest videos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <h3 class="player-title reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg> Latest from Knowledge With Shiva</h3><div class="yt-latest reveal" data-ch="UCGTU2JWWXteVA_c9dVsUUrQ" data-name="Knowledge With Shiva"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUGTU2JWWXteVA_c9dVsUUrQ" title="Knowledge With Shiva latest videos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
     <article class="channel-card reveal cc" id="cc">
       <div class="ch-art"><img loading="lazy" decoding="async" src="images/cc-banner.jpg" alt="Cosmic Curio banner"></div>
       <div class="ch-info">
@@ -88,9 +88,37 @@
         </div>
       </div>
     </article>
-    <h3 class="player-title reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg> Latest from Cosmic Curio</h3><div class="video-frame reveal"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUUlfLhZ-uiUWITZihGk735g" title="Cosmic Curio latest videos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <h3 class="player-title reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg> Latest from Cosmic Curio</h3><div class="yt-latest reveal" data-ch="UCUlfLhZ-uiUWITZihGk735g" data-name="Cosmic Curio"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUUlfLhZ-uiUWITZihGk735g" title="Cosmic Curio latest videos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
   </div>
 </section>
+<script>
+/* 5 latest videos per channel. videos.json is refreshed by the free GitHub Action
+   (.github/workflows/videos.yml). If it is missing, a free RSS reader is tried;
+   if that fails too, the channel's uploads playlist player stays. */
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('.yt-latest'));if(!boxes.length)return;
+  function feed(id){return 'https://www.youtube.com/feeds/videos.xml?channel_id='+id;}
+  function render(box,list){
+    list=(list||[]).filter(function(v){return v&&/^[\w-]{11}$/.test(v.id);}).slice(0,5);if(!list.length)return false;
+    box.innerHTML='';
+    var fr=document.createElement('div');fr.className='video-frame';
+    function play(v,auto){fr.innerHTML='';var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.id+(auto?'?autoplay=1':'');f.title=v.title||'';f.loading='lazy';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;fr.appendChild(f);
+      [].forEach.call(box.querySelectorAll('.yt-thumb'),function(b){b.classList.toggle('on',b.dataset.id===v.id);});}
+    box.appendChild(fr);
+    var g=document.createElement('div');g.className='yt-list';
+    list.forEach(function(v){var b=document.createElement('button');b.type='button';b.className='yt-thumb';b.dataset.id=v.id;
+      var im=document.createElement('img');im.src='https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg';im.alt='';im.loading='lazy';b.appendChild(im);
+      var t=document.createElement('span');t.className='notr';t.textContent=v.title||'';b.appendChild(t);
+      b.onclick=function(){play(v,true);fr.scrollIntoView({behavior:'smooth',block:'center'});};g.appendChild(b);});
+    box.appendChild(g);play(list[0],false);return true;}
+  function viaRss(box){
+    fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed(box.dataset.ch))).then(function(r){return r.json();}).then(function(j){
+      render(box,(j.items||[]).map(function(it){var m=/[?&]v=([\w-]{11})/.exec(it.link||'');return {id:m&&m[1],title:it.title};}));}).catch(function(){});}
+  fetch('videos.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+    boxes.forEach(function(b){if(!render(b,(j.channels||{})[b.dataset.ch]))viaRss(b);});
+  }).catch(function(){boxes.forEach(viaRss);});
+})();
+</script>
 <section class="adm-band">
   <div class="stars" aria-hidden="true"></div>
   <div class="container ab-in">
