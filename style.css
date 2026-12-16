@@ -839,3 +839,4 @@ html[lang="en"] .site-header .brand span{white-space:nowrap} @media (min-width:1
 .form-ok{background:#e6f9ee;color:#138a43;font-weight:700;padding:10px 14px;border-radius:10px}
 @media (max-width:600px){ .form-row{grid-template-columns:1fr} }
 .enquiry .form-ok{color:#138a43}
+.tint-sec{background:#fff8e6}
