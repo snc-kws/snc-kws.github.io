@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://snc-kws.github.io/sitemap.xml
